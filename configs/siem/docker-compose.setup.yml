@@ -1,0 +1,51 @@
+services:
+  setup:
+    image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
+    container_name: elastic-setup
+    user: "0"
+    environment:
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD}
+      KIBANA_PASSWORD: ${KIBANA_PASSWORD}
+    volumes:
+      - ./certs:/usr/share/elasticsearch/config/certs
+    working_dir: /usr/share/elasticsearch
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+          set -euxo pipefail
+          echo "==> Generating CA"
+          bin/elasticsearch-certutil ca --silent --pem -out config/certs/ca.zip
+          unzip config/certs/ca.zip -d config/certs
+
+          echo "==> Writing instances.yml"
+          printf '%s\n' \
+          'instances:' \
+          '  - name: elasticsearch' \
+          '    dns: [elasticsearch, localhost]' \
+          '    ip: [127.0.0.1]' \
+          '  - name: kibana' \
+          '    dns: [kibana, localhost]' \
+          '    ip: [127.0.0.1]' \
+          '  - name: fleet-server' \
+          '    dns: [fleet-server, localhost]' \
+          '    ip: [127.0.0.1]' \
+          '  - name: logstash' \
+          '    dns: [logstash, localhost]' \
+          '    ip: [127.0.0.1]' \
+          > config/certs/instances.yml
+
+          echo "==> Generating node certs"
+          bin/elasticsearch-certutil cert --silent --pem --in config/certs/instances.yml --ca-cert config/certs/ca/ca.crt --ca-key config/certs/ca/ca.key -out config/certs/certs.zip
+          unzip config/certs/certs.zip -d config/certs
+
+          echo "==> Setting permissions for UID 1000"
+          chown -R 1000:1000 config/certs
+          find config/certs -type d -exec chmod 755 {} \;
+          find config/certs -type f -name "*.crt" -exec chmod 644 {} \;
+          find config/certs -type f -name "*.key" -exec chmod 600 {} \;
+
+volumes:
+  certs:
+    driver: local
+    name: ${CERTSDATA_VOL}

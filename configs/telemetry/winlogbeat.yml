@@ -1,0 +1,19 @@
+winlogbeat.event_logs:
+  - name: Application
+    ignore_older: 72h
+  - name: System
+  - name: Security
+  - name: Microsoft-Windows-Sysmon/Operational
+
+output.logstash:
+  hosts: ["192.168.50.50:5044"] # Logstash host and port
+  ssl.certificate_authorities: ["C:\\SOC\\certs\\ca.crt"] #Path to the CA certificate
+  ssl.verification_mode: certificate
+
+setup.template.settings:
+  index.number_of_replicas: 0
+
+queue.disk:
+  max_size: 1GB # Maximum size of the disk queue
+  path: "${path.data}/diskqueue" # Path for the disk queue
+  segment_size: 100MB # Maximum size of each segment file

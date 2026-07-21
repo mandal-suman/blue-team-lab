@@ -1,20 +1,31 @@
 # BLUE TEAM LAB
 
-<center>
-<img src="https://img.shields.io/badge/Elastic%20Stack-9.4.1-005571?style=for-the-badge&logo=elasticsearch"> <img src="https://img.shields.io/badge/Ubuntu Server-26.04%20LTS-E95420?style=for-the-badge&logo=ubuntu"> <img src="https://img.shields.io/badge/OPNsense-24.1-FF7D00?style=for-the-badge"> <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker"> <img src="https://img.shields.io/badge/Sysmon-15.x-blue?style=for-the-badge"> <img src="https://img.shields.io/badge/Winlogbeat-9.4.1-green?style=for-the-badge"> <img src="https://img.shields.io/badge/Architecture-Isolated-success?style=flat-square"> <img src="https://img.shields.io/badge/Telemetry-TLS%20Secured-success?style=flat-square"> <img src="https://img.shields.io/badge/Detection-Engineering-orange?style=flat-square"> <img src="https://img.shields.io/badge/MITRE%20ATT%26CK-Aligned-red?style=flat-square"> <img src="https://img.shields.io/badge/Status-Operational-success?style=flat-square">
+<div align="center">
 
-</br>
-<p>
-  <b>An isolated malware detonation, telemetry engineering, and detection development laboratory built on VMware, OPNsense, Elastic Stack, Sysmon, and Winlogbeat.</b>
-</p>
+![Elastic Stack](https://img.shields.io/badge/Elastic%20Stack-9.4.1-005571?style=for-the-badge&logo=elasticsearch)
+![Ubuntu Server](https://img.shields.io/badge/Ubuntu%20Server-26.04%20LTS-E95420?style=for-the-badge&logo=ubuntu)
+![OPNsense](https://img.shields.io/badge/OPNsense-24.1-FF7D00?style=for-the-badge)
+![Docker Compose](https://img.shields.io/badge/Docker_Compose-2496ED?style=for-the-badge&logo=docker)
+![Sysmon](https://img.shields.io/badge/Sysmon-15.x-blue?style=for-the-badge)
+![Winlogbeat](https://img.shields.io/badge/Winlogbeat-9.4.1-green?style=for-the-badge)
 
-<p>
-  Designed to study the complete defensive security lifecycle:
-  <br>
-  Attack Simulation → Telemetry Collection → Log Ingestion → Detection Engineering → Threat Hunting
-</p>
-</center>
-</br>
+<br>
+
+![Architecture](https://img.shields.io/badge/Architecture-Isolated-success?style=flat-square)
+![Telemetry](https://img.shields.io/badge/Telemetry-TLS%20Secured-success?style=flat-square)
+![Detection](https://img.shields.io/badge/Detection-Engineering-orange?style=flat-square)
+![MITRE ATT&CK](https://img.shields.io/badge/MITRE%20ATT%26CK-Aligned-red?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Operational-success?style=flat-square)
+
+<br>
+
+**An isolated malware detonation, telemetry engineering, and detection development laboratory built on VMware, OPNsense, Elastic Stack, Sysmon, and Winlogbeat.**
+
+Designed to study the complete defensive security lifecycle:<br>
+Attack Simulation → Telemetry Collection → Log Ingestion → Detection Engineering → Threat Hunting
+
+</div>
+<br>
 
 ## LAB SUMMARY
 

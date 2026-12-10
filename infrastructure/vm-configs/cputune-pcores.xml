@@ -1,0 +1,2 @@
+<!-- Pin latency-sensitive guests (SOC Server, NSM Sensor) to P-cores (4.5 GHz) -->
+<vcpu placement='static' cpuset='0-3'>4</vcpu>

@@ -1,0 +1,2 @@
+<!-- Pin light/idle guests (OPNsense, Endpoints, Kali) to LP-E cores (3.5 GHz) -->
+<vcpu placement='static' cpuset='4-7'>2</vcpu>

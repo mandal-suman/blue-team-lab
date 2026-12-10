@@ -1,0 +1,14 @@
+host:
+  os: Ubuntu 26.04 (resolute)
+  total_ram_mb: 15558
+  swap_mb: 28258
+  measured_mem_available_desktop_mb: 8164
+  guest_ram_ceiling_gb: 13
+  nvme_device: /dev/nvme0n1p3
+  nvme_filesystem: ext4
+  nvme_available_gb: 778
+  p_core_cpus: [0, 1, 2, 3]
+  p_core_max_mhz: 4500
+  lpe_core_cpus: [4, 5, 6, 7]
+  lpe_core_max_mhz: 3500
+stacks: {}

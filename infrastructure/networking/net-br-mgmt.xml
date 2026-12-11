@@ -1,0 +1,9 @@
+<network connections='1'>
+  <name>br-mgmt</name>
+  <uuid>a7bf961a-6998-4931-8b6c-7296162efaad</uuid>
+  <bridge name='br-mgmt' stp='off' delay='0'/>
+  <mac address='52:54:00:47:c4:0c'/>
+  <ip address='10.10.10.1' netmask='255.255.255.0'>
+  </ip>
+</network>
+

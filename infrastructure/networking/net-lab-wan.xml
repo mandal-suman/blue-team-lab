@@ -1,0 +1,17 @@
+<network connections='1'>
+  <name>lab-wan</name>
+  <uuid>f9c93c25-5420-47dd-8211-46cab96fbfc0</uuid>
+  <forward mode='nat'>
+    <nat>
+      <port start='1024' end='65535'/>
+    </nat>
+  </forward>
+  <bridge name='virbr-labwan' stp='on' delay='0'/>
+  <mac address='52:54:00:8b:40:7c'/>
+  <ip address='192.168.120.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='192.168.120.10' end='192.168.120.50'/>
+    </dhcp>
+  </ip>
+</network>
+

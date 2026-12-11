@@ -1,0 +1,56 @@
+vm:
+  name: opnsense01
+  os: OPNsense 26.7 (amd64, UFS)
+  vcpus: 2
+  cpuset: "4-7"
+  memory_mb: 2048
+  disk_gb: 20
+  timezone: Etc/UTC
+  hostname: OPNsense01.soc.internal
+interfaces:
+  WAN:
+    device: vtnet0
+    target_dev: opn-wan0
+    network: lab-wan
+    ipv4: dhcp (192.168.120.0/24)
+    block_rfc1918: false
+    block_bogons: true
+  LAN:
+    device: vtnet1
+    target_dev: opn-mgmt0
+    network: br-mgmt
+    ipv4: 10.10.10.2/24
+    dhcp_server: disabled
+  OPT1_SOC:
+    device: vtnet2_vlan20
+    parent: vtnet2 (opn-lan0)
+    vlan_tag: 20
+    ipv4: 10.10.20.1/24
+    kea_pool: 10.10.20.100-10.10.20.200
+  OPT2_ENDPOINTS:
+    device: vtnet2_vlan30
+    parent: vtnet2 (opn-lan0)
+    vlan_tag: 30
+    ipv4: 10.10.30.1/24
+    kea_pool: 10.10.30.100-10.10.30.200
+  OPT3_SERVERS:
+    device: vtnet2_vlan40
+    parent: vtnet2 (opn-lan0)
+    vlan_tag: 40
+    ipv4: 10.10.40.1/24
+    kea_pool: 10.10.40.100-10.10.40.200
+  OPT4_ATTACK:
+    device: vtnet2_vlan50
+    parent: vtnet2 (opn-lan0)
+    vlan_tag: 50
+    ipv4: 10.10.50.1/24
+    kea_pool: 10.10.50.100-10.10.50.200
+services:
+  dnsmasq: disabled
+  kea_dhcpv4: enabled (OPT1, OPT2, OPT3, OPT4)
+  unbound_dns: enabled (upstream 1.1.1.1, 9.9.9.9)
+  ntpd: enabled
+  web_gui_listen: LAN only
+  ssh_listen: LAN only
+status:
+  firewall_interzone_matrix: pending

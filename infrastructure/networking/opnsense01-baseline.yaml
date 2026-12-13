@@ -53,4 +53,34 @@ services:
   web_gui_listen: LAN only
   ssh_listen: LAN only
 status:
-  firewall_interzone_matrix: pending
+  firewall_interzone_matrix: active
+
+firewall:
+  aliases:
+    LAB_SUBNETS: 10.10.0.0/16
+  policy_opt1_to_opt4:
+    - order: 1
+      action: pass
+      proto: tcp/udp
+      src: "<OPTx> net"
+      dst: "This Firewall:53"
+      purpose: Unbound DNS
+    - order: 2
+      action: pass
+      proto: udp
+      src: "<OPTx> net"
+      dst: "This Firewall:123"
+      purpose: NTP (UTC)
+    - order: 3
+      action: block
+      log: true
+      proto: any
+      src: any
+      dst: "This Firewall"
+      purpose: Protect firewall management and services
+    - order: 4
+      action: pass
+      proto: any
+      src: "<OPTx> net"
+      dst: "!LAB_SUBNETS"
+      purpose: Internet egress only (implicit default-deny blocks inter-VLAN)

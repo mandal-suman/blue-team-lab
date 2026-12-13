@@ -1,0 +1,17 @@
+vm:
+  name: soc-siem01
+  os: Ubuntu 24.04 LTS (cloudimg)
+  vcpus: 4
+  cpuset: "0-3"
+  cpu_mode: host-passthrough
+  memory_mb: 6144
+  disk_gb: 60
+  timezone: Etc/UTC
+  fqdn: soc-siem01.soc.internal
+network:
+  bridge: ovs-br-lab
+  portgroup: vlan-20
+  vlan_tag: 20
+  ipv4: 10.10.20.10/24
+  gateway: 10.10.20.1
+  dns: 10.10.20.1

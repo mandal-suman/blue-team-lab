@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/Switching-Open_vSwitch-1A73E8?style=for-the-badge&logo=openvswitch&logoColor=white" alt="Open vSwitch" />
   <img src="https://img.shields.io/badge/Firewall-OPNsense_26.7-D94F00?style=for-the-badge&logo=opnsense&logoColor=white" alt="OPNsense 26.7" />
   <img src="https://img.shields.io/badge/Security-Gitleaks_%2B_Pre--Commit-000000?style=for-the-badge&logo=pre-commit&logoColor=FAB040" alt="Pre-commit and Gitleaks" />
-  <img src="https://img.shields.io/badge/Status-Phase_2_Complete-2EA44F?style=for-the-badge" alt="Phase 2 Complete" />
+  <img src="https://img.shields.io/badge/Status-Phase_3_Complete-2EA44F?style=for-the-badge" alt="Phase 2 Complete" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License" />
 </p>
 

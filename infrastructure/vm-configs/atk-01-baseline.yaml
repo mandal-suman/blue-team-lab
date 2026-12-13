@@ -1,0 +1,17 @@
+vm:
+  name: atk-01
+  os: Ubuntu 24.04 LTS (cloudimg)
+  vcpus: 2
+  cpuset: "4-7"
+  cpu_mode: host-passthrough
+  memory_mb: 2048
+  disk_gb: 20
+  timezone: Etc/UTC
+  fqdn: atk-01.soc.internal
+network:
+  bridge: ovs-br-lab
+  portgroup: vlan-50
+  vlan_tag: 50
+  ipv4: 10.10.50.10/24
+  gateway: 10.10.50.1
+  dns: 10.10.50.1

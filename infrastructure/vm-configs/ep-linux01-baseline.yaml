@@ -1,0 +1,22 @@
+vm:
+  name: ep-linux01
+  os: Ubuntu 24.04 LTS (cloudimg)
+  vcpus: 2
+  cpuset: "0-3"
+  cpu_mode: host-passthrough
+  memory_mb: 2048
+  disk_gb: 20
+  timezone: Etc/UTC
+  fqdn: ep-linux01.soc.internal
+network:
+  bridge: ovs-br-lab
+  portgroup: vlan-30
+  vlan_tag: 30
+  ipv4: 10.10.30.10/24
+  gateway: 10.10.30.1
+  dns: 10.10.30.1
+telemetry:
+  wazuh_agent_version: "4.14.0"
+  wazuh_manager: 10.10.20.10
+  agent_id: "001"
+  auditd: enabled

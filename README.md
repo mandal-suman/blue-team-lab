@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/Switching-Open_vSwitch-1A73E8?style=for-the-badge&logo=openvswitch&logoColor=white" alt="Open vSwitch" />
   <img src="https://img.shields.io/badge/Firewall-OPNsense_26.7-D94F00?style=for-the-badge&logo=opnsense&logoColor=white" alt="OPNsense 26.7" />
   <img src="https://img.shields.io/badge/Security-Gitleaks_%2B_Pre--Commit-000000?style=for-the-badge&logo=pre-commit&logoColor=FAB040" alt="Pre-commit and Gitleaks" />
-  <img src="https://img.shields.io/badge/Status-Phase_2_Active-2EA44F?style=for-the-badge" alt="Phase 2 Active" />
+  <img src="https://img.shields.io/badge/Status-Phase_2_Complete-2EA44F?style=for-the-badge" alt="Phase 2 Active" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License" />
 </p>
 
@@ -38,11 +38,11 @@ Segmentation is enforced via `libvirt` virtual networks and an Open vSwitch (`br
 ## Build Progress
 * **Phase 0 (Complete):** Host probe, directory structure, `pre-commit`/`gitleaks` hooks, `Makefile` (`labctl` foundation).
 * **Phase 1 (Complete):** KVM/libvirt/OVS installation, CPU pinning baseline, `soc-lab` storage pool.
-* **Phase 2 (In Progress — Checkpoint):**
+* **Phase 2 (Complete):**
   * `opnsense01` (OPNsense 26.7, UFS, 2 vCPU LP-E `4-7`, 2 GB RAM, UTC) deployed.
   * VLANs 20–50, Kea DHCPv4 (`.100–.200` pools), Unbound DNS, and NTP active; Dnsmasq disabled.
   * Web GUI and SSH locked to `LAN` (`br-mgmt`) only.
-  * *Pending:* `LAB_SUBNETS` alias and default-deny inter-zone firewall rules on `OPT1`–`OPT4`.
+  * `LAB_SUBNETS` alias (`10.10.0.0/16`) and default-deny inter-zone firewall matrix enforced on `OPT1`–`OPT4`; host-to-VLAN gateway routing verified.
 
 ## License
 Distributed under the MIT License. See `LICENSE` for details.

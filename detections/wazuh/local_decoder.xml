@@ -1,0 +1,5 @@
+<decoder name="opnsense-filterlog-ipv4-tcpudp">
+  <parent>pf</parent>
+  <regex type="pcre2">^\d+,[^,]*,[^,]*,[^,]*,([^,]+),[^,]+,(block|pass),(in|out),4,[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,(tcp|udp),[^,]*,([^,]+),([^,]+),(\d+),(\d+),</regex>
+  <order>opnsense.interface,action,opnsense.direction,protocol,srcip,dstip,srcport,dstport</order>
+</decoder>

@@ -1,0 +1,56 @@
+<group name="local,blue_team_lab,">
+
+  <!-- T1046: Lab Adversary (atk-01) Blocked Probe -->
+  <rule id="100101" level="10">
+    <if_sid>87701</if_sid>
+    <srcip>10.10.50.10</srcip>
+    <description>Lab Adversary (atk-01) traffic blocked by OPNsense firewall</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+    <group>firewall,opnsense,</group>
+  </rule>
+
+  <!-- T1059.004: Suspicious Network/Recon Binary Execution via auditd -->
+  <rule id="100102" level="10">
+    <if_sid>80792</if_sid>
+    <field name="audit.exe">/usr/bin/nc.openbsd|/usr/bin/nmap|/usr/bin/curl</field>
+    <description>Suspicious recon or network utility executed on endpoint (auditd)</description>
+    <mitre>
+      <id>T1059.004</id>
+    </mitre>
+  </rule>
+
+  <!-- T1003.008: OS Credential Dumping (/etc/shadow access) -->
+  <rule id="100103" level="12">
+    <if_sid>80784</if_sid>
+    <match>/etc/shadow</match>
+    <field name="audit.exe" negate="yes">^/usr/sbin/cron$|^/usr/sbin/unix_chkpwd$|^/usr/sbin/sshd$</field>
+    <description>Sensitive credential file (/etc/shadow) read on endpoint</description>
+    <mitre>
+      <id>T1003.008</id>
+    </mitre>
+  </rule>
+
+  <!-- T1548.003: Privilege Escalation Persistence (/etc/sudoers write) -->
+  <rule id="100104" level="12">
+    <if_sid>80781</if_sid>
+    <match>/etc/sudoers</match>
+    <description>Privilege escalation persistence: /etc/sudoers modified</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+  </rule>
+
+  <!-- T1110.001: SSH Invalid User Brute Force from Lab Adversary -->
+  <rule id="100105" level="10">
+    <if_sid>5710</if_sid>
+    <srcip>10.10.50.10</srcip>
+    <description>Lab Adversary (atk-01) SSH brute force with invalid user $(srcuser)</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failed,invalid_login,</group>
+  </rule>
+
+</group>

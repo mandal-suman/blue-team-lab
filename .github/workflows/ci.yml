@@ -1,0 +1,52 @@
+name: Repo Lint & Secret Scan
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: ShellCheck on scripts and simulations
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq shellcheck libxml2-utils
+          find scripts infrastructure simulations -type f -name "*.sh" -print0 | xargs -0 -r shellcheck --severity=warning
+
+      - name: Validate XML (libvirt & Wazuh rules)
+        run: |
+          find infrastructure detections -type f -name "*.xml" -print0 | xargs -0 -r xmllint --noout
+
+      - name: Validate YAML and JSONL
+        run: |
+          python3 - <<'PYEOF'
+          import json, pathlib, yaml
+
+          for p in pathlib.Path(".").rglob("*.yaml"):
+              if ".git" in p.parts:
+                  continue
+              yaml.safe_load(p.read_text(encoding="utf-8"))
+              print(f"OK YAML: {p}")
+
+          for p in pathlib.Path("ledger").glob("*.jsonl"):
+              for line in p.read_text(encoding="utf-8").splitlines():
+                  if line.strip():
+                      json.loads(line)
+              print(f"OK JSONL: {p}")
+          PYEOF
+
+      - name: Gitleaks Secret Scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

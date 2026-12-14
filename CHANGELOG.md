@@ -1,27 +1,49 @@
 # Changelog
 
-All notable infrastructure, telemetry, and detection engineering milestones for `blue-team-lab` are documented in this file.
+All notable changes to `blue-team-lab` are documented in this file.
 
-## [0.4.0] - 2026-12-14 (Phase 4: Telemetry & Detection Engineering)
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.4.1] - 2026-12-14
+
 ### Added
-- UDP/514 syslog ingestion on `soc-siem01` for OPNsense `filterlog` perimeter telemetry.
-- Native `systemd-journald` log collection and noise-filtered `auditd` rules (`auid!=4294967295`) on `ep-linux01`.
-- Custom MITRE ATT&CK-mapped Wazuh rules `100101`–`100105` in `detections/wazuh/local_rules.xml`.
-- Four-stage adversary emulation harness (`simulations/phase4/run_killchain.sh`) covering `T1046`, `T1110.001`, `T1059.004`, and `T1003.008`.
-- Structured documentation across `docs/architecture/`, `docs/adr/`, and `docs/runbooks/`.
+- Multi-diagram Mermaid architecture documentation suite under `docs/architecture/` covering Host/Compute, Network/OVS/Firewall, Phase 4 Telemetry/Detection Pipeline, and ADR-17 Staged Operations.
+- Exported Phase 4 OPNsense firewall policy baseline (`infrastructure/networking/opnsense-rules.csv`), including the toggleable `opt4 -> opt2` SSH emulation corridor (`seq 1811`).
+- `scripts/run-logged.sh` wrapper to fulfill `Makefile` (`make exec` and `make probe`) ledger logging.
+- `.pre-commit-config.yaml` and `.github/workflows/ci.yml` for automated ShellCheck, XML/YAML/JSONL validation, and Gitleaks secret scanning.
+- `docs/adr/README.md` clarifying pre-build design baseline ADRs (`ADR-01`–`ADR-22`) vs. implementation ADRs (`0001+`).
+
+### Changed
+- Standardized repository branching model to `main` + `dev` (retiring phase-named `infra/p*` branches) and pure semantic version tags (`v0.2.0`, `v0.3.0`, `v0.4.0`, `v0.4.1`).
+- Reconciled `README.md` and `CHANGELOG.md` with actual built state: corrected `atk-01` OS description (`Ubuntu 24.04 LTS CloudImg` with `nmap`/`netcat-openbsd`/`curl`, not Kali Linux) and documented actual libvirt `default` pool overlay storage.
+
+## [0.4.0] - 2026-12-14
+
+### Added
+- OPNsense `filterlog` UDP/514 forwarding (`local0.info`) to `soc-siem01`.
+- `systemd-journald` ingestion and noise-scoped `auditd` (`auid!=4294967295`) on `ep-linux01`.
+- Custom MITRE ATT&CK Wazuh rules `100101–100105` in `detections/wazuh/local_rules.xml`.
+- 4-stage kill-chain emulation script (`simulations/phase4/run_killchain.sh`) validating `T1046`, `T1110.001`, `T1059.004`, and `T1003.008`.
+- `docs/adr/0001-wazuh-native-decoders.md` and `docs/runbooks/phase4-telemetry-detection.md`.
 
 ### Removed
-- Deprecated `detections/wazuh/local_decoder.xml` in favor of Wazuh 4.14 native `pf` (`87701`) and `sshd` (`5710`) decoders.
+- Deprecated custom `detections/wazuh/local_decoder.xml` in favor of Wazuh 4.14 native `pf` (`87701`) and `sshd` (`5710`) decoders.
 
-## [0.3.0] - Phase 3: Core VMs & Wazuh Agent Enrollment
-### Added
-- Provisioned `soc-siem01` (Wazuh 4.14), `ep-linux01` (Ubuntu 24.04 + Wazuh Agent), and `atk-01` (Kali Linux).
-- Captured `p3-baseline` hypervisor snapshots across all lab VMs.
+## [0.3.0] - 2026-12-13
 
-## [0.2.0] - Phase 2: Network Segmentation & OPNsense Firewall
 ### Added
-- Configured Open vSwitch VLAN bridges (`OPT1`–`OPT4`) and deployed `OPNsense01` with default-deny inter-VLAN isolation.
+- Provisioned `soc-siem01` (Ubuntu 24.04 CloudImg, native Wazuh 4.14 All-in-One, 2 GB JVM heap cap).
+- Provisioned `ep-linux01` (Ubuntu 24.04 CloudImg, Wazuh Agent 4.14.0 ID `001`, `auditd`).
+- Provisioned `atk-01` (Ubuntu 24.04 CloudImg on VLAN 50 with `nmap`, `netcat-openbsd`, `curl`, `python3-pip`).
+- Baseline YAML specs in `infrastructure/vm-configs/` and `p3-baseline` snapshots.
 
-## [0.1.0] - Phase 1: KVM Host & CPU Pinning Baseline
+## [0.2.0] - 2026-12-12
+
 ### Added
-- Configured KVM/libvirt hypervisor host, CPU pinning profiles (`cputune-pcores.xml`, `cputune-lpe.xml`), and host optimization scripts.
+- Open vSwitch bridge `br-lab`, Linux management bridge `br-mgmt` (`10.10.10.0/24`), and libvirt NAT `lab-wan` (`192.168.120.0/24`).
+- `opnsense01` (OPNsense 26.7 amd64 UFS, VLANs 20–50, Kea DHCPv4, Unbound DNS, NTP UTC, default-deny inter-VLAN firewall matrix).
+
+## [0.1.0] - 2026-12-10
+
+### Added
+- Bare-metal Ubuntu 26.04 KVM/QEMU/libvirt/OVS host setup, CPU pinning XML templates (`cputune-pcores.xml`, `cputune-lpe.xml`), and verified `ledger/hardware-baselines.yaml`.

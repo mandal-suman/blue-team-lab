@@ -9,7 +9,7 @@
     <img src="https://github.com/mandal-suman/blue-team-lab/actions/workflows/ci.yml/badge.svg" alt="Repo Lint & Secret Scan" />
   </a>
   <a href="https://deepwiki.com/mandal-suman/blue-team-lab">
-    <img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" />
+    <img src="https://img.shields.io/badge/DeepWiki-Ask_AI-0f172a?style=flat-square&logo=gitbook&logoColor=38bdf8" alt="Ask DeepWiki" />
   </a>
   <a href="https://github.com/mandal-suman/blue-team-lab/tags">
     <img src="https://img.shields.io/github/v/tag/mandal-suman/blue-team-lab?style=flat-square&logo=github&label=release&color=0f172a" alt="Release Tag" />
@@ -34,12 +34,12 @@
 </p>
 
 <p>
-  <a href="#-complete-interactive-architecture"><strong>Architecture Diagram</strong></a> &nbsp;·&nbsp;
-  <a href="#-start-here--build-your-own-lab"><strong>Quick Start</strong></a> &nbsp;·&nbsp;
-  <a href="#-documentation-hub"><strong>Docs Index</strong></a> &nbsp;·&nbsp;
-  <a href="#-network--compute-explorer"><strong>Network & VMs</strong></a> &nbsp;·&nbsp;
-  <a href="#-detection--kill-chain-lab"><strong>Detections</strong></a> &nbsp;·&nbsp;
-  <a href="#-roadmap"><strong>Roadmap</strong></a>
+  <a href="#complete-interactive-architecture"><strong>Architecture Diagram</strong></a> &nbsp;·&nbsp;
+  <a href="#start-here--build-your-own-lab"><strong>Quick Start</strong></a> &nbsp;·&nbsp;
+  <a href="#documentation-hub"><strong>Docs Index</strong></a> &nbsp;·&nbsp;
+  <a href="#network--compute-explorer"><strong>Network & VMs</strong></a> &nbsp;·&nbsp;
+  <a href="#detection--kill-chain-lab"><strong>Detections</strong></a> &nbsp;·&nbsp;
+  <a href="#roadmap"><strong>Roadmap</strong></a>
 </p>
 
 </div>

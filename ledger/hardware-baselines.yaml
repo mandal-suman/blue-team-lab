@@ -30,3 +30,14 @@ stacks:
     measured_memory_gb: 2.61
     host_mem_available_mb: 5278
     host_swap_used_mb: 1054
+  stage-b-nsm:
+    stage: B
+    measured_at_utc: '2026-12-14T21:29:14Z'
+    running_vms:
+    - opnsense01
+    - soc-siem01
+    - nsm01
+    allocated_guest_gb: 12.0
+    measured_memory_gb: 6.72
+    host_mem_available_mb: 2702
+    host_swap_used_mb: 2962

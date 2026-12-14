@@ -4,6 +4,17 @@ All notable changes to `blue-team-lab` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.3] - 2026-12-14
+
+### Changed
+- Redesigned `README.md` into a user-friendly, interactive hub featuring live CI, Ask DeepWiki, release, commit, license, and tech-stack badges, a complete clickable Mermaid architecture diagram, quick-start walkthrough, and collapsible `<details>` explorers.
+- Synced `dev` and `main` branches cleanly after `v0.4.2`.
+
+## [0.4.2] - 2026-12-14
+
+### Changed
+- Replaced hardcoded `/home/suman` paths across `Makefile`, `.env.example`, `scripts/preflight-probe.sh`, `infrastructure/vm-configs/setup-kvm-host.sh`, `infrastructure/vm-configs/optimize-host.sh`, and `docs/architecture/01-host-and-compute-topology.md` with portable `$(CURDIR)` / `${HOME}` defaults.
+
 ## [0.4.1] - 2026-12-14
 
 ### Added
@@ -14,7 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `docs/adr/README.md` clarifying pre-build design baseline ADRs (`ADR-01`–`ADR-22`) vs. implementation ADRs (`0001+`).
 
 ### Changed
-- Standardized repository branching model to `main` + `dev` (retiring phase-named `infra/p*` branches) and pure semantic version tags (`v0.2.0`, `v0.3.0`, `v0.4.0`, `v0.4.1`).
+- Standardized repository branching model to `main` + `dev` (retiring phase-named `infra/p*` branches) and pure semantic version tags (`v0.4.1+`).
 - Reconciled `README.md` and `CHANGELOG.md` with actual built state: corrected `atk-01` OS description (`Ubuntu 24.04 LTS CloudImg` with `nmap`/`netcat-openbsd`/`curl`, not Kali Linux) and documented actual libvirt `default` pool overlay storage.
 
 ## [0.4.0] - 2026-12-14

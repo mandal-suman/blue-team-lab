@@ -6,7 +6,7 @@ LAB_DATA_DIR ?= $(HOME)/Documents/Lab
 export LAB_REPO_DIR
 export LAB_DATA_DIR
 
-.PHONY: check exec probe
+.PHONY: check exec probe lab-status lab-profiles
 
 check:
 	pre-commit run --all-files
@@ -19,3 +19,9 @@ exec:
 
 probe:
 	./scripts/run-logged.sh "Phase-0" "Bootstrap" "./scripts/preflight-probe.sh"
+
+lab-status:
+	./scripts/labctl status
+
+lab-profiles:
+	./scripts/labctl profiles

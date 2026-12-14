@@ -1,47 +1,54 @@
 name: stage-c-dfir
 stage: C
-description: Stage C DFIR casework and SOAR via ADR-22 host Docker on OVS VLAN 20 (soc-host0 10.10.20.20/24)
-mutually_exclusive_with: [A, B]
+description: Stage C DFIR casework and SOAR via ADR-22 host Docker on OVS VLAN 20
+  (soc-host0 10.10.20.20/24)
+mutually_exclusive_with:
+- A
+- B
 ram_budget_gb: 8
 min_host_available_mb: 4608
 min_host_reserve_mb: 3072
 ovs_span:
   enabled: false
 vms:
-  - name: opnsense01
-    startup_order: 1
-    ram_gb: 2
-    vcpus: 2
-    cpu_tier: lpe
-    nic_targets: [opn-wan0, opn-mgmt0, opn-lan0]
-    reset_mode: snapshot
-    snapshot_name: p5a-clean
-    ready_check:
-      host: 10.10.10.2
-      port: 443
-      timeout_sec: 90
-  - name: soc-siem01
-    startup_order: 2
-    ram_gb: 6
-    vcpus: 4
-    cpu_tier: pcore
-    nic_targets: [soc-siem0]
-    reset_mode: snapshot
-    snapshot_name: p5a-clean
-    ready_check:
-      host: 10.10.20.10
-      port: 22
-      timeout_sec: 120
+- name: opnsense01
+  startup_order: 1
+  ram_gb: 2
+  vcpus: 2
+  cpu_tier: lpe
+  nic_targets:
+  - opn-wan0
+  - opn-mgmt0
+  - opn-lan0
+  reset_mode: snapshot
+  snapshot_name: p5a-clean
+  ready_check:
+    host: 10.10.10.2
+    port: 443
+    timeout_sec: 90
+- name: soc-siem01
+  startup_order: 2
+  ram_gb: 6
+  vcpus: 4
+  cpu_tier: pcore
+  nic_targets:
+  - soc-siem0
+  reset_mode: snapshot
+  snapshot_name: p5b-clean
+  ready_check:
+    host: 10.10.20.10
+    port: 22
+    timeout_sec: 120
 host_containers:
-  - name: dfir-iris
-    ovs_port: soc-host0
-    vlan_ip: 10.10.20.20
-    planned: true
-  - name: velociraptor
-    ovs_port: soc-host0
-    vlan_ip: 10.10.20.20
-    planned: true
-  - name: shuffle-soar
-    ovs_port: soc-host0
-    vlan_ip: 10.10.20.20
-    planned: true
+- name: dfir-iris
+  ovs_port: soc-host0
+  vlan_ip: 10.10.20.20
+  planned: true
+- name: velociraptor
+  ovs_port: soc-host0
+  vlan_ip: 10.10.20.20
+  planned: true
+- name: shuffle-soar
+  ovs_port: soc-host0
+  vlan_ip: 10.10.20.20
+  planned: true

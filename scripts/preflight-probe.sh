@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-LAB_REPO_DIR="${LAB_REPO_DIR:-/home/suman/Documents/Projects/blue-team-lab}"
-LAB_DATA_DIR="${LAB_DATA_DIR:-/home/suman/Documents/Lab}"
+LAB_REPO_DIR="${LAB_REPO_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+LAB_DATA_DIR="${LAB_DATA_DIR:-${HOME}/Documents/Lab}"
 
 echo "=== OS & KERNEL ==="
 grep -E '^(PRETTY_NAME|VERSION_CODENAME)=' /etc/os-release

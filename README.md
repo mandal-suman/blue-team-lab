@@ -1,5 +1,7 @@
 # Personal SOC Lab (`blue-team-lab`)
 
+[[https://deepwiki.com/badge.svg]](https://deepwiki.com/mandal-suman/blue-team-lab)
+
 A segmented, bare-metal **Defensive Cybersecurity, Detection Engineering, and DFIR Home Lab** built on Ubuntu 26.04 LTS with KVM/QEMU/libvirt, Open vSwitch (`br-lab`), OPNsense, and Wazuh 4.14. Workloads are orchestrated through task-divided scenario profiles and staged investigations (ADR-17).
 
 ## Architecture Overview

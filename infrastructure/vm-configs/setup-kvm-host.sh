@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-LAB_DATA_DIR="${LAB_DATA_DIR:-/home/suman/Documents/Lab}"
+LAB_DATA_DIR="${LAB_DATA_DIR:-/home/${SUDO_USER:-$USER}/Documents/Lab}"
 VM_DIR="${LAB_DATA_DIR}/virtual-machines"
 POOL_NAME="soc-lab"
 TARGET_USER="${SUDO_USER:-$USER}"

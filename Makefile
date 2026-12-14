@@ -1,5 +1,8 @@
-LAB_REPO_DIR ?= /home/suman/Documents/Projects/blue-team-lab
-LAB_DATA_DIR ?= /home/suman/Documents/Lab
+-include .env
+export
+
+LAB_REPO_DIR ?= $(abspath $(CURDIR))
+LAB_DATA_DIR ?= $(HOME)/Documents/Lab
 export LAB_REPO_DIR
 export LAB_DATA_DIR
 

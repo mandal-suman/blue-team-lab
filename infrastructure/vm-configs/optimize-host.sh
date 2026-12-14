@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-LAB_REPO_DIR="${LAB_REPO_DIR:-/home/suman/Documents/Projects/blue-team-lab}"
+LAB_REPO_DIR="${LAB_REPO_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 VM_CFG_DIR="${LAB_REPO_DIR}/infrastructure/vm-configs"
 BASELINE_FILE="${LAB_REPO_DIR}/ledger/hardware-baselines.yaml"
 

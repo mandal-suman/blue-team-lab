@@ -23,8 +23,8 @@ flowchart TB
 
         subgraph STORAGE["1 TB PCIe NVMe SSD (/dev/nvme0n1p3, ext4)"]
             direction LR
-            REPO["LAB_REPO_DIR (Git Tracked)\n/home/suman/Documents/Projects/blue-team-lab\nIaC, Detections, Simulations, Docs, Ledger"]
-            DATA["LAB_DATA_DIR (Runtime & Artifacts)\n/home/suman/Documents/Lab\nBase Cloud Images, ISOs, Evidence Vault"]
+            REPO["LAB_REPO_DIR (Git Tracked)\n$LAB_REPO_DIR (cloned repo root)\nIaC, Detections, Simulations, Docs, Ledger"]
+            DATA["LAB_DATA_DIR (Runtime & Artifacts)\n$LAB_DATA_DIR (~/Documents/Lab)\nBase Cloud Images, ISOs, Evidence Vault"]
             LIBVIRT["libvirt Default Pool\n/var/lib/libvirt/images/\nActive VM qcow2 Overlays"]
         end
     end

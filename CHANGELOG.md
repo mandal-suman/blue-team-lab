@@ -4,6 +4,18 @@ All notable changes to `blue-team-lab` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-16
+
+### Added
+- **Phase 5A (`labctl` Orchestrator):** Modular Python CLI (`scripts/labctl`, `infrastructure/labctl/`) with YAML stage profiles (`core-siem`, `stage-a-capture`, `stage-a-windows`, `stage-b-nsm`, `stage-c-dfir`), hard 13 GB guest RAM ceiling, calibrated `MemAvailable` preflight floor, Stage A/B/C mutual exclusion, `opnsense01`-first readiness ordering, hybrid reset (offline snapshots for core VMs, ADR-14 disposable `qcow2` overlays for workloads), dynamic `<target dev>` XML resolution (`labctl nics`), and automatic `measured_memory_gb` telemetry logging into `ledger/hardware-baselines.yaml`.
+- **Phase 5B (`nsm01` Sensor, OVS SPAN & PCAP Replay):** Provisioned dual-NIC `nsm01` (`10.10.20.11`, LP-E `4–7`, `nsm-mgmt0` + promiscuous `nsm-span0`) with Suricata 7.0.3 (ET Open ruleset, `checksum-validation: no`), Zeek LTS 9.0.2 (JSON logs), `tcpreplay`, and Wazuh Agent `4.14.0` (Agent `002`) backed by immutable `nsm01-base.qcow2`. Added `labctl span` (`opn-lan0 -> nsm-span0` on `br-lab`) and `labctl replay` (SHA-256 Evidence Vault + `tcpreplay`).
+- **Phase 5C (`ep-win01` Windows 10 Endpoint & Sysmon):** Provisioned `ep-win01` (`10.10.30.11`, P-cores `0–3`, `ep-win0`), automated VM optimization, PowerShell Script Block Logging (`4104`), Sysmon v15.31 (SwiftOnSecurity), and Wazuh Agent `4.14.0` (Agent `003`) via `scripts/win-endpoint-bootstrap.ps1` backed by immutable `ep-win01-base.qcow2`. Added Windows Sysmon Wazuh detection rules `100201`–`100203` (`T1059.001`, `T1218`, `T1003.001`).
+
+### Changed
+- Pinned deterministic libvirt `<target dev>` NIC names across all VMs (`soc-siem0`, `ep-lin0`, `atk-0`, `nsm-mgmt0`, `nsm-span0`, `ep-win0`) and moved `ep-linux01` to LP-E cores `4–7`.
+- Replaced bloated live (`running`) VM snapshots with clean offline (`shutoff`) snapshots (`opnsense01: p5a-clean`, `soc-siem01: p5c-clean`) and promoted `ep-linux01`, `atk-01`, `nsm01`, and `ep-win01` to immutable ADR-14 golden bases with thin disposable overlays.
+- Updated `.env.example` with portable `BASE_IMAGE_DIR`, `OVERLAY_DIR`, and `LIBVIRT_URI` defaults.
+
 ## [0.4.3] - 2026-12-14
 
 ### Changed

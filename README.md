@@ -96,11 +96,11 @@ flowchart TB
         direction LR
         subgraph Z20["VLAN 20 · SOC (10.10.20.0/24)"]
             SIEM["soc-siem01 (10.10.20.10)\nWazuh 4.14 All-in-One\nNative pf/sshd/auditd Decoders\nRules 100101–100105"]:::soc
-            NSM["nsm01 (Planned)\nZeek + Suricata (SPAN)"]:::planned
+            NSM["nsm01 (10.10.20.11)\nZeek + Suricata (SPAN)"]:::soc
         end
         subgraph Z30["VLAN 30 · Endpoints (10.10.30.0/24)"]
             EP_LIN["ep-linux01 (10.10.30.10)\nWazuh Agent 001\nauditd + systemd-journald"]:::ep
-            EP_WIN["ep-win01 (Planned)\nSysmon + Velociraptor"]:::planned
+            EP_WIN["ep-win01 (10.10.30.11)\nWindows 10 + Sysmon"]:::endpoint
         end
         subgraph Z40["VLAN 40 · Servers (10.10.40.0/24)"]
             SRV["srv-win01 / AD DC (Reserved .10)"]:::planned
@@ -263,8 +263,8 @@ Custom rules in [`detections/wazuh/local_rules.xml`](detections/wazuh/local_rule
 - [x] **Phase 2 — Perimeter & Segmentation:** `opnsense01` (OPNsense 26.7), OVS `br-lab` VLANs 20–50, Kea DHCPv4, Unbound DNS, NTP UTC, and exported firewall rules.
 - [x] **Phase 3 — Core Virtual Machines:** `soc-siem01` (Wazuh 4.14, 2 GB JVM heap), `ep-linux01` (Agent 001 + `auditd`), and `atk-01` (Ubuntu 24.04 adversary node).
 - [x] **Phase 4 — Telemetry & Detection Engineering:** OPNsense UDP/514 forwarding, `journald` + scoped `auditd`, native decoders, rules `100101–100105`, and 4-stage kill chain.
-- [ ] **Next — `labctl` Orchestrator & NSM Sensor:** Scenario lifecycle automation, deterministic OVS NIC names, and Zeek/Suricata (`nsm01` + offline PCAP replay).
-- [ ] **Later — Windows, DFIR & SOAR:** `ep-win01` (Sysmon + Velociraptor), DFIR-IRIS casework, Shuffle SOAR, and Threat Intel enrichment.
+- [x] **Phase 5 — `labctl`, NSM Sensor & Windows Endpoint:** `labctl` stage orchestrator with hybrid reset, `nsm01` (Zeek/Suricata + OVS SPAN + PCAP replay), and `ep-win01` (Windows 10 + Sysmon + Wazuh rules `100201`–`100203`).
+- [ ] **Next — Phase 6 (Stage C DFIR & SOAR):** ADR-22 Host Docker on OVS VLAN 20 (`soc-host0` `10.10.20.20/24`) for DFIR-IRIS, Velociraptor, Shuffle SOAR, and Threat Intel enrichment.
 
 ---
 

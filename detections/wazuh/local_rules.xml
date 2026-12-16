@@ -53,8 +53,8 @@
     <group>authentication_failed,invalid_login,</group>
   </rule>
 
-</group>
-<group name="local,blue_team_lab,windows,sysmon,">
+
+  <!-- Phase 5C: Windows Sysmon Detection Rules (ep-win01) -->
   <rule id="100201" level="10">
     <if_group>sysmon_event1</if_group>
     <field name="win.eventdata.image" type="pcre2">(?i)\\(powershell|pwsh)\.exe$</field>

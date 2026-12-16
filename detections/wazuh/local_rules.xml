@@ -56,7 +56,7 @@
 </group>
 <group name="local,blue_team_lab,windows,sysmon,">
   <rule id="100201" level="10">
-    <if_sid>61603</if_sid>
+    <if_group>sysmon_event1</if_group>
     <field name="win.eventdata.image" type="pcre2">(?i)\\(powershell|pwsh)\.exe$</field>
     <field name="win.eventdata.commandLine" type="pcre2">(?i)(\s-e\s|-enc\b|-encodedcommand\b)</field>
     <description>BlueTeamLab: Encoded PowerShell execution detected via Sysmon on $(win.system.computer).</description>

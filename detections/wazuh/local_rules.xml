@@ -54,3 +54,32 @@
   </rule>
 
 </group>
+<group name="local,blue_team_lab,windows,sysmon,">
+  <rule id="100201" level="10">
+    <if_sid>61603</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(\s-e\s|-enc\b|-encodedcommand\b)</field>
+    <description>BlueTeamLab: Encoded PowerShell execution detected via Sysmon on $(win.system.computer).</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100202" level="10">
+    <if_sid>61603</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(certutil|mshta|regsvr32|rundll32|wmic)\.exe$</field>
+    <description>BlueTeamLab: Suspicious Windows LOLBin execution ($(win.eventdata.image)) via Sysmon.</description>
+    <mitre>
+      <id>T1218</id>
+    </mitre>
+  </rule>
+
+  <rule id="100203" level="12">
+    <if_sid>61612</if_sid>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)\\lsass\.exe$</field>
+    <description>BlueTeamLab: Process accessed LSASS memory ($(win.eventdata.sourceImage)) via Sysmon.</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+  </rule>
+</group>

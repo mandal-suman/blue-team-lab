@@ -41,3 +41,14 @@ stacks:
     measured_memory_gb: 6.72
     host_mem_available_mb: 2702
     host_swap_used_mb: 2962
+  stage-a-windows:
+    stage: A
+    measured_at_utc: '2026-12-16T18:19:01Z'
+    running_vms:
+    - opnsense01
+    - soc-siem01
+    - ep-win01
+    allocated_guest_gb: 12.0
+    measured_memory_gb: 2.93
+    host_mem_available_mb: 6500
+    host_swap_used_mb: 2996
